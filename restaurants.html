@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOJ - قسم المطاعم</title>
+  <link rel="stylesheet" href="assets/motion.css" />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --fg: #f5f5f5;
+      --muted: rgba(245, 245, 245, 0.72);
+      --muted-2: rgba(245, 245, 245, 0.55);
+      --line: rgba(255, 255, 255, 0.14);
+      --line-2: rgba(255, 255, 255, 0.08);
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(900px 620px at 10% 10%, rgba(255,255,255,0.10), transparent 60%),
+        radial-gradient(900px 620px at 90% 20%, rgba(255,255,255,0.06), transparent 60%),
+        radial-gradient(1200px 900px at 50% 120%, rgba(255,255,255,0.07), transparent 60%),
+        linear-gradient(180deg, #070708 0%, #0c0c0e 35%, #070708 100%);
+    }
+
+    .bg::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,0.0), rgba(255,255,255,0.08), rgba(255,255,255,0.0));
+      filter: blur(30px);
+      opacity: 0.55;
+      animation: swirl 10s var(--ease) infinite;
+    }
+
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 52px 52px;
+      opacity: 0.08;
+      mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,1), rgba(0,0,0,0));
+      animation: gridFloat 8s var(--ease) infinite;
+    }
+
+    @keyframes swirl {
+      0% { transform: translate3d(-2%, -2%, 0) rotate(0deg) scale(1); }
+      50% { transform: translate3d(2%, 2%, 0) rotate(180deg) scale(1.06); }
+      100% { transform: translate3d(-2%, -2%, 0) rotate(360deg) scale(1); }
+    }
+
+    @keyframes gridFloat {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+      100% { transform: translateY(0); }
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 14px;
+      z-index: 5;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      letter-spacing: 0.5px;
+      font-weight: 800;
+    }
+
+    .brandText .title { font-size: 14px; font-weight: 900; letter-spacing: 0.2px; }
+    .brandText .sub { font-size: 12px; color: var(--muted-2); margin-top: 2px; }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .hero {
+      margin-top: 18px;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .heroInner {
+      padding: 34px 22px;
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 880px) {
+      .heroInner {
+        grid-template-columns: 1.25fr 0.75fr;
+        align-items: center;
+        padding: 44px 34px;
+      }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: rgba(0,0,0,0.18);
+      width: fit-content;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fff;
+      opacity: 0.82;
+      box-shadow: 0 0 0 6px rgba(255,255,255,0.08);
+      animation: pulse 2.8s var(--ease) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.82; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .heroTitle {
+      font-size: clamp(26px, 3.6vw, 44px);
+      letter-spacing: 0.2px;
+      margin: 10px 0 0;
+      line-height: 1.12;
+      font-weight: 1000;
+    }
+
+    .reveal {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(255,255,255,0.25), rgba(255,255,255,1), rgba(255,255,255,0.25));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 100%;
+      animation: shimmer 3.6s var(--ease) infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 0%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    .heroDesc {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 70ch;
+    }
+
+    .mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .miniItem {
+      border: 1px solid var(--line-2);
+      background: rgba(0,0,0,0.18);
+      border-radius: 18px;
+      padding: 14px 14px;
+      min-height: 74px;
+    }
+
+    .miniItem .label { color: var(--muted-2); font-size: 12px; }
+    .miniItem .value { font-size: 16px; font-weight: 900; margin-top: 6px; }
+
+    .section {
+      margin-top: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .sectionHeader {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 4px;
+    }
+
+    .sectionHeader h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 1000;
+      letter-spacing: 0.2px;
+    }
+
+    .sectionHeader p {
+      margin: 0;
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .cardTitle {
+      font-weight: 1000;
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .cardDesc {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    .list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--line-2);
+      background: rgba(0,0,0,0.18);
+    }
+
+    .li .b {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-weight: 900;
+      font-size: 12px;
+      opacity: 0.95;
+    }
+
+    .li .t {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 1px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 860px) {
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .ph {
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(300px 220px at 30% 30%, rgba(255,255,255,0.10), transparent 60%),
+        radial-gradient(300px 220px at 70% 60%, rgba(255,255,255,0.06), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 14px;
+    }
+
+    .ph:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .ph .cap {
+      color: rgba(245,245,245,0.78);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 18px;
+    }
+
+    .modal.show { display: flex; }
+
+    .modalCard {
+      width: min(980px, 100%);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      background: rgba(15,15,16,0.92);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .modalTop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px;
+      border-bottom: 1px solid var(--line-2);
+    }
+
+    .modalTop .ttl { font-size: 12px; color: var(--muted-2); }
+
+    .closeBtn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .modalBody {
+      padding: 16px;
+      display: grid;
+      place-items: center;
+      min-height: 320px;
+    }
+
+    .bigPh {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(520px 360px at 20% 30%, rgba(255,255,255,0.12), transparent 60%),
+        radial-gradient(520px 360px at 80% 70%, rgba(255,255,255,0.07), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .bigPh .cap { color: rgba(245,245,245,0.82); font-size: 13px; line-height: 1.8; }
+
+    footer {
+      margin-top: 18px;
+      color: rgba(245,245,245,0.45);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg::before,
+      .bg::after,
+      .reveal,
+      .dot {
+        animation: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/theme.css" />
+  <script src="assets/motion.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">FOJ</div>
+        <div class="brandText">
+          <div class="title">FOJ - قسم المطاعم</div>
+          <div class="sub">الخدمات + صور من تصويركم (حالياً Placeholder)</div>
+        </div>
+      </div>
+
+      <a class="chip" href="index.html">رجوع للرئيسية</a>
+    </header>
+
+    <section class="hero">
+      <div class="heroInner">
+        <div>
+          <div class="kicker"><span class="dot" aria-hidden="true"></span> متاح الآن</div>
+          <h1 class="heroTitle">فوج <span class="reveal">مطاعم</span></h1>
+          <p class="heroDesc">
+            هنا نعرض خدمات قسم المطاعم بشكل مختصر، ومعرض صور (Placeholder) لحد ما تزودني بصور المطعم من تصويركم.
+          </p>
+        </div>
+        <div class="mini" aria-label="معلومات سريعة">
+          <div class="miniItem">
+            <div class="label">نوع الصفحة</div>
+            <div class="value">قسم</div>
+          </div>
+          <div class="miniItem">
+            <div class="label">المحتوى</div>
+            <div class="value">خدمات + صور</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sectionHeader">
+        <div>
+          <h2>الخدمات</h2>
+          <p>نبدلها حسب خدماتكم الحقيقية</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3 class="cardTitle">خدمات المطعم</h3>
+          <p class="cardDesc">قائمة خدمات قابلة للتعديل.</p>
+          <ul class="list">
+            <li class="li"><div class="b">1</div><div class="t">تقديم وجبات داخل المطعم + جلسات.</div></li>
+            <li class="li"><div class="b">2</div><div class="t">خدمة توصيل (Delivery) داخل مناطق محددة.</div></li>
+            <li class="li"><div class="b">3</div><div class="t">حجز مناسبات / حجوزات مسبقة.</div></li>
+            <li class="li"><div class="b">4</div><div class="t">إدارة الطلبات عبر واتساب / منصات التواصل.</div></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="cardTitle">الهوية والتصوير</h3>
+          <p class="cardDesc">نقدر نخلي المعرض بصوركم + عنوان لكل صورة.</p>
+          <ul class="list">
+            <li class="li"><div class="b">A</div><div class="t">صور داخلية وخارجية.</div></li>
+            <li class="li"><div class="b">B</div><div class="t">صور للأطباق والمنتجات.</div></li>
+            <li class="li"><div class="b">C</div><div class="t">صور للطاقم / التحضير (اختياري).</div></li>
+            <li class="li"><div class="b">D</div><div class="t">صور للمناسبات والفعاليات.</div></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="cardTitle">معلومات (Placeholder)</h3>
+          <p class="cardDesc">إذا تحب نضيف رقم/إنستغرام/موقع.</p>
+          <ul class="list">
+            <li class="li"><div class="b">📍</div><div class="t">الموقع: قريباً</div></li>
+            <li class="li"><div class="b">☎</div><div class="t">التواصل: قريباً</div></li>
+            <li class="li"><div class="b">⏱</div><div class="t">ساعات العمل: قريباً</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sectionHeader">
+        <div>
+          <h2>معرض الصور</h2>
+          <p>اضغط على أي صورة حتى تفتح بحجم أكبر</p>
+        </div>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <div class="ph" data-title="صورة 1">
+          <div class="cap">Placeholder — صورة 1<br />من تصويركم (نستبدلها لاحقاً)</div>
+        </div>
+        <div class="ph" data-title="صورة 2">
+          <div class="cap">Placeholder — صورة 2<br />من تصويركم (نستبدلها لاحقاً)</div>
+        </div>
+        <div class="ph" data-title="صورة 3">
+          <div class="cap">Placeholder — صورة 3<br />من تصويركم (نستبدلها لاحقاً)</div>
+        </div>
+        <div class="ph" data-title="صورة 4">
+          <div class="cap">Placeholder — صورة 4<br />من تصويركم (نستبدلها لاحقاً)</div>
+        </div>
+        <div class="ph" data-title="صورة 5">
+          <div class="cap">Placeholder — صورة 5<br />من تصويركم (نستبدلها لاحقاً)</div>
+        </div>
+        <div class="ph" data-title="صورة 6">
+          <div class="cap">Placeholder — صورة 6<br />من تصويركم (نستبدلها لاحقاً)</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>FOJ - Restaurants</span>
+      <span>© <span id="yearNow"></span></span>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="عرض صورة">
+    <div class="modalCard">
+      <div class="modalTop">
+        <div class="ttl" id="modalTitle">صورة</div>
+        <button class="closeBtn" id="closeBtn" type="button">إغلاق</button>
+      </div>
+      <div class="modalBody">
+        <div class="bigPh">
+          <div class="cap" id="modalCap">Placeholder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var y = new Date().getFullYear();
+      var yearNow = document.getElementById('yearNow');
+      if (yearNow) yearNow.textContent = String(y);
+
+      var modal = document.getElementById('modal');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalCap = document.getElementById('modalCap');
+      var closeBtn = document.getElementById('closeBtn');
+      var gallery = document.getElementById('gallery');
+
+      function openModal(title) {
+        if (!modal) return;
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalCap) modalCap.textContent = 'Placeholder — ' + title + ' (نستبدلها لاحقاً بصوركم)';
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      if (gallery) {
+        gallery.addEventListener('click', function (e) {
+          var target = e.target;
+          while (target && target !== gallery && !(target instanceof HTMLElement && target.classList.contains('ph'))) {
+            target = target.parentElement;
+          }
+          if (target && target instanceof HTMLElement && target.classList.contains('ph')) {
+            var title = target.getAttribute('data-title') || 'صورة';
+            openModal(title);
+          }
+        });
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
