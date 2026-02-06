@@ -72,6 +72,18 @@
       return;
     }
 
+    // Mark items already in the viewport as visible immediately.
+    try {
+      var vh = window.innerHeight || 0;
+      targets.forEach(function (el) {
+        if (!el || !el.getBoundingClientRect) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.92 && r.bottom > 0) el.classList.add('in-view');
+      });
+    } catch (_) {
+      // noop
+    }
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -81,7 +93,11 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
 
-    targets.forEach(function (el) { io.observe(el); });
+    targets.forEach(function (el) {
+      if (!el) return;
+      if (el.classList.contains('in-view')) return;
+      io.observe(el);
+    });
   }
 
   function setupParallax() {

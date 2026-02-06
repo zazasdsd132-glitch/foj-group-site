@@ -19,6 +19,13 @@
       f.className = 'page-fade';
       doc.body.appendChild(f);
     }
+    if (!doc.querySelector('.rm-badge')) {
+      var b = doc.createElement('div');
+      b.className = 'rm-badge';
+      b.textContent = 'Reduced Motion: ON';
+      b.hidden = true;
+      doc.body.appendChild(b);
+    }
   }
 
   function setScrollProgress() {
@@ -90,6 +97,19 @@
     setupScrollProgress();
     setupPageTransitions();
     setupTapFeedback();
+
+    try {
+      var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      var badge = doc.querySelector('.rm-badge');
+      if (mq && badge) {
+        var update = function () { badge.hidden = !mq.matches; };
+        update();
+        if (mq.addEventListener) mq.addEventListener('change', update);
+        else if (mq.addListener) mq.addListener(update);
+      }
+    } catch (_) {
+      // noop
+    }
   }
 
   if (doc.readyState === 'loading') {

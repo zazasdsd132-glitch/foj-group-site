@@ -442,10 +442,14 @@
     }
   </style>
   <link rel="stylesheet" href="assets/theme.css" />
+  <link rel="stylesheet" href="assets/advanced-motion.css" />
   <script src="assets/motion.js" defer></script>
   <script src="assets/app.js" defer></script>
+  <script src="assets/advanced-motion.js" defer></script>
 </head>
 <body>
+  <div class="loading-screen"><div class="loading-logo"></div></div>
+  <div class="bg-liquid"></div>
   <div class="bg" aria-hidden="true"></div>
 
   <div class="container">
@@ -459,9 +463,10 @@
       </div>
 
       <nav class="nav" aria-label="روابط سريعة">
-        <a class="chip" href="#about">نبذة</a>
-        <a class="chip" href="#services">الخدمات</a>
-        <a class="chip" href="#sections">الأقسام</a>
+        <a class="chip" href="#about">الرئيسية</a>
+        <a class="chip" href="#services">الأقسام</a>
+        <a class="chip" href="#showcase">عرض الحركة</a>
+        <a class="chip" href="#contact">تواصل</a>
       </nav>
     </header>
 
@@ -469,11 +474,15 @@
       <div class="heroInner">
         <div>
           <div class="kicker"><span class="dot" aria-hidden="true"></span> شركة FOJ</div>
-          <h1 class="heroTitle"><span class="reveal">FOJ</span> Group</h1>
-          <p class="heroDesc">
-            منصة تعريفية لمجموعة FOJ وأقسامها. هنا راح تحصل لمحة مختصرة عن الشركات التابعة والخدمات.
-            التصميم بهوية أبيض/أسود وبأسلوب حديث.
-          </p>
+          <h1 class="heroTitle">مجموعة FOJ
+            <span class="line-glow">واجهة أعمال حديثة</span>
+          </h1>
+          <p class="heroDesc">منصة تعريفية بأقسام المجموعة وخدماتها—بتجربة واجهة ناعمة، سريعة، وتحركات مريحة للعين.</p>
+
+          <div class="actions" style="margin-top:14px; justify-content:flex-start;">
+            <a class="btn" href="#services">استكشف الأقسام</a>
+            <a class="btn" href="#contact" style="background:rgba(0,0,0,0.04);">تواصل معنا</a>
+          </div>
         </div>
 
         <div class="stats" aria-label="معلومات سريعة">
@@ -487,11 +496,11 @@
           </div>
           <div class="stat">
             <div class="label">الهوية</div>
-            <div class="value">أبيض / أسود</div>
+            <div class="value">Premium</div>
           </div>
           <div class="stat">
-            <div class="label">حالة الإطلاق</div>
-            <div class="value">نسخة أولية</div>
+            <div class="label">الحركة</div>
+            <div class="value">ناعمة</div>
           </div>
         </div>
       </div>
@@ -500,13 +509,13 @@
     <section class="section" id="services">
       <div class="sectionHeader">
         <div>
-          <h2>الخدمات</h2>
-          <p>نبذة مختصرة عن خدمات أقسام FOJ</p>
+          <h2>الأقسام</h2>
+          <p>ادخل على كل قسم وشوف التفاصيل</p>
         </div>
       </div>
 
       <div class="grid">
-        <div class="card">
+        <div class="card isometric-hover" data-parallax="0.08">
           <h3 class="cardTitle">FOJ - قسم المطاعم</h3>
           <p class="cardDesc">خدمات مطاعم + قائمة مختصرة + معرض صور من تصويركم.</p>
           <div class="cardActions">
@@ -515,7 +524,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card isometric-hover" data-parallax="0.06">
           <h3 class="cardTitle">FOJ - المراكز والعيادات</h3>
           <p class="cardDesc">تعريف مختصر بالخدمات الطبية وإدارة المراكز والعيادات.</p>
           <div class="cardActions">
@@ -524,7 +533,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card isometric-hover" data-parallax="0.05">
           <h3 class="cardTitle">FOJ - العقار والمقاولات</h3>
           <p class="cardDesc">مشاريع عقارية ومقاولات وهندسة وإشراف وتنفيذ.</p>
           <div class="cardActions">
@@ -532,10 +541,8 @@
             <span class="tag">Soon</span>
           </div>
         </div>
-      </div>
 
-      <div class="grid" style="margin-top:12px;">
-        <div class="card">
+        <div class="card isometric-hover" data-parallax="0.04">
           <h3 class="cardTitle">FOJ - الإنتاج الفني</h3>
           <p class="cardDesc">أغاني، أفلام، مسلسلات، إنتاج وتنفيذ ومونتاج.</p>
           <div class="cardActions">
@@ -544,7 +551,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card isometric-hover" data-parallax="0.03">
           <h3 class="cardTitle">FOJ - صناعة محتوى وبرامج</h3>
           <p class="cardDesc">صناعة محتوى، برامج، تصوير، إدارة منصات، وتسويق.</p>
           <div class="cardActions">
@@ -553,9 +560,9 @@
           </div>
         </div>
 
-        <div class="card">
-          <h3 class="cardTitle">FOJ - أقسام إضافية</h3>
-          <p class="cardDesc">نضيف أغاني وغيرها لاحقاً حسب الحاجة.</p>
+        <div class="card isometric-hover" data-parallax="0.02">
+          <h3 class="cardTitle">FOJ - أغاني (لاحقاً)</h3>
+          <p class="cardDesc">نضيفه بعدين حسب طلبك.</p>
           <div class="cardActions">
             <a class="btn" href="songs.html">دخول</a>
             <span class="tag">Soon</span>
@@ -564,70 +571,81 @@
       </div>
     </section>
 
-    <section class="section" id="sections" aria-label="الأقسام">
+    <section class="section" id="showcase" aria-label="عرض الحركة">
       <div class="sectionHeader">
         <div>
-          <h2>الأقسام</h2>
-          <p>3 - 4 أقسام أساسية حالياً (قابل للتوسعة)</p>
+          <h2>عرض الحركة</h2>
+          <p>Scrollytelling + نصوص + خطوط + تفاعل</p>
         </div>
       </div>
 
-      <div class="grid">
-        <div class="card">
-          <h3 class="cardTitle">فوج - مطاعم</h3>
-          <p class="cardDesc">الخدمات + صور من تصويرنا.</p>
-          <div class="cardActions">
-            <a class="btn" href="restaurants.html">فتح القسم</a>
-            <span class="tag">متاح</span>
+      <div class="card" style="padding:18px;" data-parallax="0.01">
+        <div class="panelInner" style="display:grid; gap:14px;">
+          <div class="line-glow" style="font-weight:900; font-size:18px;">حركات نصوص ناعمة</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <span class="icon-float" aria-hidden="true">✦</span>
+            <span class="icon-float" aria-hidden="true" style="animation-delay:180ms;">✦</span>
+            <span class="icon-float" aria-hidden="true" style="animation-delay:360ms;">✦</span>
+            <span style="color:var(--muted); font-size:13px;">أيقونات متحركة + خط يترسم عند الظهور.</span>
           </div>
-        </div>
 
-        <div class="card">
-          <h3 class="cardTitle">فوج - مراكز وعيادات</h3>
-          <p class="cardDesc">قريباً.</p>
-          <div class="cardActions">
-            <a class="btn" href="clinics.html">فتح القسم</a>
-            <span class="tag">Soon</span>
+          <div class="grid" style="margin-top:4px;">
+            <div class="card skeleton" style="min-height:92px;" aria-label="Skeleton demo"></div>
+            <div class="card" style="min-height:92px; display:flex; align-items:center; justify-content:center;" aria-label="Flipbook demo">
+              <span class="flipbook" aria-hidden="true"></span>
+            </div>
+            <div class="card" style="min-height:92px; display:flex; align-items:center; justify-content:center;" aria-label="Stop motion demo">
+              <span class="stopmotion" aria-hidden="true"></span>
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <h3 class="cardTitle">فوج - هندسة ومقاولات</h3>
-          <p class="cardDesc">قريباً.</p>
-          <div class="cardActions">
-            <a class="btn" href="engineering.html">فتح القسم</a>
-            <span class="tag">Soon</span>
+          <div class="scrolly" style="margin-top:6px;">
+            <div class="scrollySticky">
+              <div class="scrollyTitle">تجربة FOJ</div>
+              <div class="scrollyText" id="scrollyText">ابدأ النزول وشوف القصة</div>
+              <div class="scrollyBar" aria-hidden="true"><span id="scrollyFill"></span></div>
+            </div>
+            <div class="scrollySteps" aria-hidden="true">
+              <div class="step" data-step="0">واجهة نظيفة</div>
+              <div class="step" data-step="1">حركة ناعمة</div>
+              <div class="step" data-step="2">تفاعل سريع</div>
+              <div class="step" data-step="3">جاهز للتوسعة</div>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="grid" style="margin-top:12px;">
-        <div class="card">
-          <h3 class="cardTitle">فوج - أفلام ومسلسلات</h3>
-          <p class="cardDesc">قريباً.</p>
-          <div class="cardActions">
-            <a class="btn" href="media.html">فتح القسم</a>
-            <span class="tag">Soon</span>
-          </div>
+    <section class="section" id="contact" aria-label="تواصل">
+      <div class="sectionHeader">
+        <div>
+          <h2>تواصل</h2>
+          <p>نموذج بسيط مع Validation + Error/Success</p>
         </div>
+      </div>
 
-        <div class="card">
-          <h3 class="cardTitle">فوج - صناعة محتوى وبرامج</h3>
-          <p class="cardDesc">قريباً.</p>
-          <div class="cardActions">
-            <a class="btn" href="content.html">فتح القسم</a>
-            <span class="tag">Soon</span>
+      <div class="card" style="padding:18px;">
+        <form id="contactForm" novalidate>
+          <div class="grid" style="grid-template-columns:1fr;">
+            <div>
+              <label for="name" style="display:block; font-size:12px; color:var(--muted-2); margin-bottom:6px;">الاسم</label>
+              <input id="name" name="name" type="text" required placeholder="اسمك" style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.66);" />
+            </div>
+            <div>
+              <label for="phone" style="display:block; font-size:12px; color:var(--muted-2); margin-bottom:6px;">رقم الهاتف</label>
+              <input id="phone" name="phone" type="tel" required placeholder="07xxxxxxxx" style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.66);" />
+            </div>
+            <div>
+              <label for="msg" style="display:block; font-size:12px; color:var(--muted-2); margin-bottom:6px;">الرسالة</label>
+              <textarea id="msg" name="msg" required rows="4" placeholder="اكتب رسالتك" style="width:100%; padding:12px 12px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.66); resize:vertical;"></textarea>
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <h3 class="cardTitle">فوج - أغاني (لاحقاً)</h3>
-          <p class="cardDesc">نضيفه بعدين حسب طلبك.</p>
-          <div class="cardActions">
-            <a class="btn" href="songs.html">فتح القسم</a>
-            <span class="tag">Soon</span>
+          <div class="actions" style="justify-content:flex-start; margin-top:12px;">
+            <button class="btn" type="submit">إرسال</button>
+            <span id="formStatus" style="font-size:12px; color:var(--muted);"></span>
           </div>
-        </div>
+        </form>
       </div>
     </section>
 

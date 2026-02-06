@@ -132,6 +132,10 @@ body.has-motion .in-view{
     filter var(--motion-slow) var(--motion-ease);
 }
 
+body.has-motion [data-delay]{
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+
 @media (prefers-reduced-motion: reduce){
   body,
   [data-reveal],
