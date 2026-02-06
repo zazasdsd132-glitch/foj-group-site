@@ -176,9 +176,14 @@
 }
 
 @media (hover: none), (pointer: coarse) {
-  .bg-liquid { animation-duration: 22s; }
-  .card { backdrop-filter: blur(10px) saturate(140%); }
-  [data-reveal] { transition-duration: 520ms; }
+  .bg-liquid { animation: none; }
+  .card { backdrop-filter: none; }
+  [data-reveal] { transition-duration: 420ms; }
+  .flipbook::before,
+  .stopmotion::before,
+  .icon-float{
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

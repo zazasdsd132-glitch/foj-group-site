@@ -13,6 +13,17 @@
         const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
         if (mq && mq.matches) return;
 
+        const coarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)');
+        if (coarse && coarse.matches) return;
+
+        try {
+            const dm = navigator.deviceMemory || 0;
+            const hc = navigator.hardwareConcurrency || 0;
+            if ((dm && dm <= 2) || (hc && hc <= 4)) return;
+        } catch (_) {
+            // noop
+        }
+
         const items = Array.from(document.querySelectorAll('[data-parallax]'));
         if (!items.length) return;
 
